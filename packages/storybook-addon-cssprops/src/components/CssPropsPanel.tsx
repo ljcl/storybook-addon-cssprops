@@ -11,7 +11,7 @@ import { PARAM_KEY } from "../constants";
 export const CssPropsPanel = ({ storyId }: { storyId: string }) => {
   const cssprops = useParameter<CssPropsParametersType>(PARAM_KEY, {});
 
-  const { presetColors, ...customProperties } = cssprops;
+  const { presetColors, defaultExpanded, ...customProperties } = cssprops;
 
   const hasCustomProperties = Object.values(customProperties).length > 0;
 
@@ -23,6 +23,7 @@ export const CssPropsPanel = ({ storyId }: { storyId: string }) => {
       customProperties={customProperties}
       storyId={storyId}
       inAddonPanel
+      defaultExpanded={defaultExpanded}
     />
   );
 };

@@ -68,10 +68,14 @@ parameters: {
       description: "This property will be grouped under a category called 'Optional', and then a further subcategory of 'Very Optional'",
     },
     // Customise preset colours for the colourpicker
-    presetColors: ['#FFF']
+    presetColors: ['#FFF'],
+    // Set whether categories are expanded when the table first opens
+    defaultExpanded: true,
   }
 }
 ```
+
+The table provides **Collapse all** and **Expand all** controls for categories and subcategories. Set `defaultExpanded` to `false` to collapse them when the table first opens.
 
 ### Adding to DocsPage and MDX
 

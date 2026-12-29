@@ -38,7 +38,7 @@ export const CssPropsBlock: React.FC<CssPropsBlockProps> = (props) => {
     ...primaryStory?.parameters?.cssprops,
   } as CssPropsParametersType;
 
-  const { presetColors, disable, ...restProperties } = cssprops;
+  const { presetColors, disable, defaultExpanded, ...restProperties } = cssprops;
 
   const customProperties = overrideCustomProperties || restProperties;
 
@@ -53,6 +53,7 @@ export const CssPropsBlock: React.FC<CssPropsBlockProps> = (props) => {
       storyId={primaryStory?.id}
       presetColors={presetColors}
       customProperties={customProperties}
+      defaultExpanded={defaultExpanded}
     />
   );
 };
