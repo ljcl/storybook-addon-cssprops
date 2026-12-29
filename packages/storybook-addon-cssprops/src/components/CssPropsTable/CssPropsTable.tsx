@@ -11,6 +11,7 @@ export interface CssPropsTableProps {
   presetColors?: string[];
   storyId?: string;
   inAddonPanel?: boolean;
+  defaultExpanded?: boolean;
 }
 
 const reduceCssPropertyItemGroupToValue = (
@@ -104,7 +105,9 @@ export const CssPropsTable = ({
   presetColors,
   storyId = "unknown-story",
   inAddonPanel,
+  defaultExpanded = true,
 }: CssPropsTableProps) => {
+  const tableContainerRef = React.useRef<HTMLDivElement>(null);
   const customPropertyValues =
     reduceCssPropertyItemGroupToValue(customProperties);
 
@@ -215,6 +218,37 @@ export const CssPropsTable = ({
     window.location.reload();
   };
 
+  const toggleAllSections = (expanded: boolean) => {
+    const clickMatchingSection = () => {
+      const sectionRows = tableContainerRef.current?.querySelectorAll<HTMLTableRowElement>(
+        'tbody tr[title^="Hide "], tbody tr[title^="Show "]',
+      );
+
+      if (!sectionRows) return;
+
+      let clickedSection = false;
+      sectionRows.forEach((sectionRow) => {
+        const isExpanded = sectionRow.title.startsWith("Hide ");
+        if (isExpanded !== expanded) {
+          sectionRow.querySelector<HTMLButtonElement>("button")?.click();
+          clickedSection = true;
+        }
+      });
+
+      if (clickedSection) {
+        window.requestAnimationFrame(clickMatchingSection);
+      }
+    };
+
+    window.requestAnimationFrame(clickMatchingSection);
+  };
+
+  React.useEffect(() => {
+    if (!defaultExpanded) {
+      toggleAllSections(false);
+    }
+  }, []);
+
   React.useEffect(() => {
     const newRows =
       mergeCustomPropertiesWithStoredPropertiesAndFormatForArgsTable({
@@ -234,16 +268,35 @@ export const CssPropsTable = ({
   }, [storyId]);
 
   return (
-    <PureArgsTable
-      key={stateStoryId}
-      inAddonPanel={inAddonPanel}
-      resetArgs={handleResetProps}
-      rows={rows}
-      updateArgs={(arg) => {
-        const [name] = Object.keys(arg);
-        const value = arg[name];
-        handleUpdateStorage({ [name]: value });
-      }}
-    />
+    <div ref={tableContainerRef}>
+      <div
+        role="toolbar"
+        aria-label="CSS custom property category controls"
+        style={{
+          display: "flex",
+          gap: "8px",
+          justifyContent: "flex-end",
+          marginBottom: inAddonPanel ? "8px" : "-16px",
+        }}
+      >
+        <button type="button" onClick={() => toggleAllSections(false)}>
+          Collapse all
+        </button>
+        <button type="button" onClick={() => toggleAllSections(true)}>
+          Expand all
+        </button>
+      </div>
+      <PureArgsTable
+        key={stateStoryId}
+        inAddonPanel={inAddonPanel}
+        resetArgs={handleResetProps}
+        rows={rows}
+        updateArgs={(arg) => {
+          const [name] = Object.keys(arg);
+          const value = arg[name];
+          handleUpdateStorage({ [name]: value });
+        }}
+      />
+    </div>
   );
 };

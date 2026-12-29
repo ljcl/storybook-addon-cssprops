@@ -14,6 +14,7 @@ export interface CssPropertyItemGroup {
 export type CssPropsParametersType = CssPropertyItemGroup & {
   presetColors?: string[];
   disable?: boolean;
+  defaultExpanded?: boolean;
 };
 
 /** Simple key value pairs for use when saving to storage */
